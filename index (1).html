@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090b18">
+<title>DON'T TRUST</title>
+<style>
+:root{--bg:#090b18;--panel:#14182b;--panel2:#1c2240;--line:#30385e;--txt:#f4f5ff;--muted:#aab1d0;--a:#9a72ff;--b:#35d6c0;--danger:#ff647c;--gold:#ffc96b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#28204d 0,#101329 40%,var(--bg) 75%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input{font:inherit}button{border:0;cursor:pointer}.app{max-width:560px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.logo{font-weight:1000;letter-spacing:2px;font-size:25px}.logo span{color:var(--a)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:30px}.hero{text-align:center;padding:25px 12px 22px}.orb{width:90px;height:90px;border-radius:28px;margin:0 auto 17px;background:linear-gradient(135deg,#8d62ff,#30245f);display:grid;place-items:center;font-size:40px;box-shadow:0 15px 50px #8d62ff44;transform:rotate(-5deg)}h1{font-size:30px;margin:0 0 8px}p{color:var(--muted);line-height:1.7;margin:6px 0}.panel{background:linear-gradient(145deg,#191e36ee,#111529ee);border:1px solid var(--line);border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 12px 35px #0003}.section-title{font-weight:800;margin-bottom:13px}.field{display:block;width:100%;background:#0c1021;color:var(--txt);border:1px solid var(--line);border-radius:13px;padding:13px 14px;outline:none;margin:8px 0}.field:focus{border-color:var(--a)}.names{display:grid;grid-template-columns:1fr 1fr;gap:7px}.btn{width:100%;padding:15px;border-radius:15px;font-weight:850;background:linear-gradient(100deg,#9a72ff,#6b58dc);color:white;box-shadow:0 9px 25px #8060ff33;margin-top:10px}.btn.secondary{background:#252b49;box-shadow:none;border:1px solid var(--line)}.btn.green{background:linear-gradient(100deg,#22bda9,#138b87)}.btn.red{background:linear-gradient(100deg,#ff647c,#ce4267)}.btn:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}.countrow{display:flex;gap:8px}.countrow button{flex:1;background:#0c1021;color:var(--txt);border:1px solid var(--line);padding:12px;border-radius:12px}.countrow button.active{background:#382d68;border-color:var(--a);color:white}.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.catcard{background:linear-gradient(145deg,#1c2240,#10142a);border:1.5px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;color:var(--txt);transition:transform .15s ease,border-color .15s ease,background .15s ease}.catcard:hover,.catcard.active{border-color:var(--a);background:linear-gradient(145deg,#2e2457,#161b36);transform:translateY(-2px);box-shadow:0 10px 25px #8d62ff33}.catcard .caticon{font-size:34px;margin-bottom:8px;display:block}.catcard .cattitle{font-size:16px;font-weight:900;margin-bottom:3px}.catcard .catsub{font-size:11px;color:var(--muted)}.catbar{display:flex;align-items:center;justify-content:space-between;background:#211c3b;border:1px solid #6652a0;border-radius:14px;padding:10px 14px;margin-bottom:16px}.catbar .catbadge{font-weight:850;color:#e6ddff;font-size:14px}.catbar button{background:#322959;color:#fff;border:1px solid var(--a);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700}.pill{display:inline-block;border-radius:30px;padding:6px 11px;background:#29234b;color:#cdbdff;font-size:12px;font-weight:700}.step{text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px}.reveal-card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#28204d,#141a31);border:1px solid #6652a0;border-radius:22px;padding:22px}.reveal-card .symbol{font-size:42px;margin-bottom:12px}.secret{font-size:30px;font-weight:950;color:#fff;margin:8px}.role{font-size:22px;font-weight:900;color:var(--gold)}.word{font-size:34px;font-weight:1000;color:var(--b);margin:10px}.muted{color:var(--muted);font-size:13px}.progress{height:6px;background:#292e4a;border-radius:10px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0}.playerlist{display:flex;flex-wrap:wrap;gap:7px}.playerchip{background:#242a47;border:1px solid var(--line);border-radius:30px;padding:7px 11px;font-size:13px}.voteitem{display:flex;align-items:center;gap:10px;padding:13px;background:#0c1021;border:1px solid var(--line);border-radius:13px;margin:8px 0}.voteitem input{accent-color:var(--a);width:18px;height:18px}.notice{border-right:3px solid var(--gold);padding:9px 12px;background:#2a2434;border-radius:9px;color:#ffe2a8;font-size:13px;line-height:1.7}.rankrow{display:grid;grid-template-columns:1fr auto auto auto;gap:9px;align-items:center;padding:11px 9px;margin:7px 0;background:#0c1021;border:1px solid var(--line);border-radius:12px;font-size:13px}.rankrow.toprank{border-color:#8d72db;background:#211c3b}.statnum{color:var(--b);font-weight:850}.currentplayer{font-size:15px;color:#d9ceff;margin-bottom:9px}.footer{text-align:center;color:#687094;font-size:11px;margin-top:24px}.savedhint{background:#182b2e;border:1px solid #2b6e66;color:#9df3e8;border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:12px;line-height:1.6}
+
+.timerbox{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#241d46,#11162c);border:1.5px solid #6e59b8;border-radius:20px;padding:16px;margin:12px 0 16px}
+.timerval{font-size:44px;font-weight:1000;color:var(--b);line-height:1.1;font-variant-numeric:tabular-nums}
+.timerval.urgent{color:var(--danger)}
+.timerlbl{font-size:12px;color:var(--muted);margin-top:4px}
+.tipsgrid{display:grid;gap:9px;margin-top:12px}
+.tipcard{background:#0c1021;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.65}
+.tipcard strong{display:block;margin-bottom:3px;font-size:14px}
+.tipcard.cit strong{color:var(--b)}
+.tipcard.hlp strong{color:var(--gold)}
+.tipcard.imp strong{color:#ff8293}
+.votequota{background:#211c3b;border:1px solid #6e59b8;color:#e7dfff;border-radius:12px;padding:10px 13px;font-size:13px;margin-bottom:10px;line-height:1.6}
+.voteitem.disabled{opacity:.42;pointer-events:none}
+
+.guessgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+.guessbtn{background:#181e38;border:1.5px solid var(--line);border-radius:14px;padding:13px 10px;color:var(--txt);font-weight:850;font-size:14px;transition:.15s ease}
+.guessbtn:hover,.guessbtn.active{border-color:var(--a);background:#2d2359;transform:translateY(-1px)}
+.guessbtn:disabled{opacity:.65;cursor:default}
+.guessverdict{border-radius:14px;padding:13px 14px;margin-top:12px;font-size:14px;line-height:1.7;font-weight:700}
+.guessverdict.ok{background:#11302c;border:1px solid #28b4a0;color:#9df7ea}
+.guessverdict.no{background:#341624;border:1px solid #d94d72;color:#ffb4c7}
+.guesstimer{display:flex;align-items:center;justify-content:space-between;background:#1c2240;border:1.5px solid #6e59b8;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-weight:850}
+.guesstimer .val{font-size:22px;color:var(--b);font-variant-numeric:tabular-nums}
+.guesstimer .val.urgent{color:var(--danger)}
+
+.suspense-card{min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 25%,#3b246b 0,#171a33 65%,#0c0f20 100%);border:1.5px solid #9a72ff;border-radius:24px;padding:28px 20px;box-shadow:0 18px 55px #7a52ff38;position:relative;overflow:hidden}
+.suspense-ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;border:3px solid rgba(154,114,255,.35);border-top-color:var(--b);font-size:48px;font-weight:1000;color:#fff;margin-bottom:16px;animation:spinPulse 1s linear infinite;font-variant-numeric:tabular-nums}
+@keyframes spinPulse{0%{transform:scale(.96);box-shadow:0 0 0 0 rgba(53,214,192,.45)}50%{transform:scale(1.04);box-shadow:0 0 28px 6px rgba(154,114,255,.35)}100%{transform:scale(.96);box-shadow:0 0 0 0 rgba(53,214,192,.45)}}
+.suspense-sub{font-size:16px;font-weight:850;color:#e6ddff;margin-top:6px;min-height:28px}
+.suspense-names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.suspense-chip{background:#231d42;border:1px solid #6b58dc;color:#fff;border-radius:30px;padding:7px 14px;font-size:14px;font-weight:850;animation:popIn .25s ease}
+@keyframes popIn{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+</style></head><body><main class="app">
+<div class="top"><div class="logo">DON'T <span>TRUST</span></div><div class="tag">متثقش في حد</div></div>
+
+<section id="categories">
+ <div class="hero"><div class="orb">🗂️</div><h1>اختاروا تصنيف الجولة</h1><p>اختاروا نوع الكلمات اللي هتلعبوا بيها قبل ما تبدأوا.</p></div>
+ <div class="panel">
+  <div id="savedPlayersBanner" class="savedhint hidden"></div>
+  <div class="section-title">🎯 التصنيفات المتاحة</div>
+  <div class="catgrid" id="catgrid"></div>
+  <button class="btn green hidden" id="quickStart">ابدأ علطول بنفس اللاعبين ←</button>
+  <button class="btn" id="toSetup">متابعة لإعداد / تعديل اللاعبين ←</button>
+ </div>
+</section>
+
+<section id="home" class="hidden">
+ <div class="hero"><div class="orb">🕵️</div><h1>مين يقدر يخدع الكل؟</h1><p>لعبة جماعية على موبايل واحد.<br>مرّر الموبايل، اعرف دورك في السر، واكشف المختلف!</p></div>
+ <div class="panel">
+  <div class="catbar">
+   <span class="catbadge" id="selectedCatBadge">التصنيف: عشوائي</span>
+   <button id="changeCat" type="button">تغيير التصنيف</button>
+  </div>
+  <div class="section-title">👥 عدد اللاعبين</div><div class="countrow" id="count"></div>
+  <div class="section-title" style="margin-top:18px">🕵️ عدد الامبوسترز</div><div class="countrow" id="imposterCount"></div>
+  <div class="section-title" style="margin-top:18px">🎭 عدد «مش سالك»</div><div class="countrow" id="helperCount"></div>
+  <p class="muted" id="roleHint">لازم يفضل موثوق واحد على الأقل في الجولة.</p>
+  <div class="section-title" style="margin-top:18px">✍️ أسماء اللاعبين</div><div id="names" class="names"></div>
+  <button class="btn" id="start">ابدأ تجهيز الجولة ←</button>
+ </div>
+ <div class="panel"><div class="section-title">📜 القواعد بسرعة</div><p>• الموثوقون يعرفون نفس الكلمة.</p><p>• الامبوستر لا يعرف الكلمة ويحاول اكتشافها.</p><p>• «مش سالك» في فريق الامبوسترز، ويعرف الامبوسترز ويحصل على تلميح عن الكلمة.</p><p>• الامبوسترز يعرفون بعضهم ويعرفون أسماء «مش سالك»، لكنهم لا يعرفون الكلمة.</p><p>• كل لاعب يصوّت سرًا من موبايل واحد، ثم تُحسب الأصوات.</p><div class="notice">اختاروا عدد الامبوسترز وعدد «مش سالك» قبل بدء الجولة، مع وجود موثوق واحد على الأقل.</div></div>
+</section>
+
+<section id="deal" class="hidden"><div class="step" id="dealstep"></div><div class="progress"><div id="dealbar"></div></div><div class="panel"><div class="reveal-card" id="card"><div class="symbol">🔒</div><div class="secret" id="dealname"></div><p>سلّم الموبايل للاعب الظاهر اسمه، ولا تسمح لغيره بالنظر للشاشة.</p></div><button class="btn" id="reveal">اكشف دوري</button><button class="btn secondary hidden" id="next">اخفي الدور وسلّم الموبايل ←</button></div></section>
+<section id="round" class="hidden">
+ <div class="hero"><div class="orb">💬</div><h1>وقت التلميحات</h1><p>15 ثانية للنقاش والتلميحات — أول ما الوقت يخلص هينقلك للتصويت تلقائيًا.</p></div>
+ <div class="panel">
+  <div class="timerbox">
+   <div class="timerval" id="roundTimer">15</div>
+   <div class="timerlbl">ثانية متبقية قبل الانتقال للتصويت</div>
+   <div class="progress" style="width:100%;margin:10px 0 0"><div id="timerbar" style="width:100%"></div></div>
+  </div>
+  <div class="section-title">ترتيب اللاعبين</div>
+  <div id="roundplayers" class="playerlist"></div>
+  <div class="tipsgrid">
+   <div class="tipcard cit"><strong>🟢 الموثوقون:</strong> قولوا تلميحات <strong>Double Meaning</strong> ذكية ومزدوجة المعنى عشان توقّعوا الامبوستر من غير ما تفضحوا الكلمة.</div>
+   <div class="tipcard hlp"><strong>🎭 «مش سالك»:</strong> قول تلميح ناتج عن اللي فهمته عشان تساعد الامبوستر، وحاول متتقفش.</div>
+   <div class="tipcard imp"><strong>🕵️ الامبوستر:</strong> حاول تفهم الكلمة من التلميحات وقول تلميح راكب على الجو عشان محدش ياخد باله.</div>
+  </div>
+  <button class="btn secondary" id="toVote" style="margin-top:14px">انتقل للتصويت الآن ←</button>
+ </div>
+</section>
+<section id="vote" class="hidden"><div class="hero"><div class="orb">🗳️</div><h1>مين المشكوك فيه؟</h1><p>كل لاعب يختار عدد الأسماء المطلوب حسب عدد الامبوسترز و«مش سالك» في الجولة، سرًا وبالترتيب.</p></div><div class="panel"><div class="step" id="votestep"></div><div class="progress"><div id="votebar"></div></div><div id="votes"></div><button class="btn" id="castVote" disabled>تأكيد التصويت السري</button><button class="btn secondary hidden" id="nextVoter">اخفِ التصويت وسلّم الموبايل ←</button></div></section>
+<section id="suspense" class="hidden">
+ <div class="hero"><div class="orb">⏳</div><h1>لحظة الحقيقة...</h1><p>جاري فرز الأصوات وكشف مين الامبوستر.</p></div>
+ <div class="panel">
+  <div class="suspense-card">
+   <div class="suspense-ring" id="suspenseNum">4</div>
+   <div class="suspense-sub" id="suspenseMsg">بنعد الأصوات في السر...</div>
+   <div class="suspense-names" id="suspenseReveal"></div>
+  </div>
+ </div>
+</section>
+<section id="imposterGuess" class="hidden">
+ <div class="hero"><div class="orb">🕵️</div><h1>تخمين الامبوستر</h1><p>ممنوع تخرج قبل ما تجاوب! قدامك <strong>15 ثانية</strong> تختار الكلمة الصح من 15 اختيار متقارب: صح (+2) • غلط (-2) • خلص الوقت (-2).</p></div>
+ <div class="panel">
+  <div class="guesstimer"><span>⏱️ الوقت المتبقي</span><span class="val" id="guessTimer">15s</span></div>
+  <div class="section-title" id="guessSubtitle">دور الامبوستر</div>
+  <div class="notice" id="guessCatInfo"></div>
+  <div class="guessgrid" id="guessChoices"></div>
+  <button class="btn green" id="confirmGuess" disabled>تأكيد اختيار الكلمة</button>
+  <div id="guessFeedback" class="hidden"></div>
+  <button class="btn" id="toFinalResult" style="margin-top:14px" disabled>لازم تجاوب الأول قبل عرض النتيجة</button>
+ </div>
+</section>
+<section id="result" class="hidden"><div class="hero"><div class="orb" id="resulticon">🏁</div><h1 id="resulttitle">انتهت الجولة</h1><p id="resulttext"></p></div><div class="panel"><div class="section-title">كشف الأدوار</div><div id="revealall"></div><div class="notice" id="wordreveal" style="margin-top:12px"></div><div class="section-title" style="margin-top:18px">🏆 ترتيب الأصدقاء والنقاط</div><div id="leaderboard"></div><p class="muted">الفوز = 3 نقاط • التعادل = نقطة لكل لاعب • الخسارة = صفر.</p>
+<button class="btn green" id="newGame">جيم جديد (نفس التصنيف)</button>
+<button class="btn" id="newSession">فورة جديدة (تغيير التصنيف)</button>
+<button class="btn secondary" id="homebtn">تعديل اللاعبين والإعدادات</button>
+<button class="btn secondary" id="resetStats">تصفير ترتيب النقاط</button>
+</div></section>
+<div class="footer">DON'T TRUST • نسخة V22 معدّلة تعمل دون إنترنت</div></main>
+<script>
+const $=id=>document.getElementById(id);
+let count=4,imposterCount=1,helperCount=1,players=[],deck=[],idx=0,dealIndex=0,selectedVotes=[],mainWord='',nearWord='',category='',clue='',helperClue='',voter=0,votes=[],roundScored=false,selectedCategory='عشوائي',hasSavedPlayers=false,roundTimerId=null,roundSecondsLeft=15,pendingResultData=null,selectedGuessWord="",imposterGuessStatus="pending",imposterScoreDelta=0,guessTimerId=null,guessSecondsLeft=15,recentOptionSigs=[],suspenseTimerId=null,suspenseSecondsLeft=4,usedWordsByCat={};
+
+const categoryOptions=[
+ {id:'عشوائي',icon:'🎲',sub:'كوكتيل من كل التصنيفات'},
+ {id:'أكلات',icon:'🍔',sub:'أكلات مصرية وشعبية وسريعة'},
+ {id:'مكياج',icon:'💄',sub:'أدوات ومنتجات تجميل'},
+ {id:'ممثلين',icon:'🎬',sub:'نجوم السينما والدراما'},
+ {id:'كورة',icon:'⚽',sub:'لاعبين وأندية ومصطلحات'},
+ {id:'أفلام ومسلسلات',icon:'📺',sub:'أعمال مصرية وعربية مشهورة'},
+ {id:'أماكن',icon:'📍',sub:'أماكن وخروجات ومعالم'},
+ {id:'حيوانات',icon:'🦁',sub:'حيوانات وطيور وكائنات'},
+ {id:'مهن',icon:'🧑‍💼',sub:'وظائف ومهن يومية'},
+ {id:'ألعاب وتكنولوجيا',icon:'🎮',sub:'ألعاب وموبايلات وأجهزة'},
+ {id:'مشروبات',icon:'☕',sub:'قهوة وعصائر ومشروبات'},
+ {id:'حلويات',icon:'🍰',sub:'شرقي وغربي وشوكولاتة'},
+ {id:'ملابس وموضة',icon:'🧥',sub:'أزياء وإكسسوارات وأحذية'},
+ {id:'عطور وعناية',icon:'🧴',sub:'عطور وشامبو وروتين يومي'},
+ {id:'مواصلات وعربيات',icon:'🚗',sub:'سيارات وقطارات وطرق'},
+ {id:'موسيقى وأغاني',icon:'🎧',sub:'آلات وإيقاعات وأنماط'},
+ {id:'مواقف يومية',icon:'😅',sub:'خناقات ومقالب وتفاصيل'},
+ {id:'أدوات منزلية',icon:'🛋️',sub:'أجهزة وحاجات البيت'},
+ {id:'رياضات أخرى',icon:'🥊',sub:'مصارعة وتنس وسباحة'},
+ {id:'تاريخ وحضارة',icon:'🏺',sub:'آثار وملوك وأحداث'}
+];
+
+const sets=[
+ ['أكلات','كشري','مكرونة','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','مكس شعبي بيتعمل بسرعة وبيشبع'],
+ ['أكلات','ملوخية','سبانخ','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','خضار تقيل ليه قوام مميز في الأكل'],
+ ['أكلات','محشي','ممبار','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','حشوة جوه غلاف بتحتاج نفس طويل'],
+ ['أكلات','حواوشي','برجر','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','لحمة متبلة جوه عيش وبتتاكل سخنة'],
+ ['أكلات','شاورما','فاهيتا','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','شرايح متبلة على الصاج تنفع ساندوتش'],
+ ['أكلات','بيتزا','فطير','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','عجينة مفرودة في الفرن وطبقاتها غنية'],
+ ['أكلات','فلافل','باذنجان مقلي','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','مقلي من أساسيات الفطار المصري'],
+ ['أكلات','كفتة','كباب','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','مشوي على الفحم وريحته بتجيب آخر الشارع'],
+ ['أكلات','فتة','أرز معمر','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','صينية دسمة من أكلات العزومات'],
+ ['أكلات','كنافة','قطايف','حاجة بتتجمع في طبق واحد ومحدش بيختلف على لمتها','عجينة شرقية بتتسقى شربات في رمضان'],
+ ['مكياج','روج','ليب جلوس','تفصيلة بسيطة بتغير الانطباع بسرعة','لمسة لون مباشرة على الشفايف'],
+ ['مكياج','ماسكرا','آيلاينر','تفصيلة بسيطة بتغير الانطباع بسرعة','إبراز للرموش وتوسيع للنظرة'],
+ ['مكياج','آيلاينر','كحل','تفصيلة بسيطة بتغير الانطباع بسرعة','تحديد للعين يغير شكلها في ثواني'],
+ ['مكياج','فاونديشن','كونسيلر','تفصيلة بسيطة بتغير الانطباع بسرعة','توحيد لون البشرة قبل أي خطوة'],
+ ['مكياج','كونسيلر','بودرة','تفصيلة بسيطة بتغير الانطباع بسرعة','تثبيت وإخفاء للآثار تحت العين'],
+ ['مكياج','بلاشر','برونزر','تفصيلة بسيطة بتغير الانطباع بسرعة','إضافة دفء ولون للخدود'],
+ ['مكياج','هايلايتر','بودرة','تفصيلة بسيطة بتغير الانطباع بسرعة','لمعة خفيفة على أعلى نقاط الوجه'],
+ ['مكياج','برايمر','مرطب','تفصيلة بسيطة بتغير الانطباع بسرعة','تجهيز سطح الجلد قبل التطبيق'],
+ ['مكياج','آيشادو','بلاشر','تفصيلة بسيطة بتغير الانطباع بسرعة','درجات لونية بتحتاج دمج متقن'],
+ ['مكياج','جل حواجب','قلم حواجب','تفصيلة بسيطة بتغير الانطباع بسرعة','رسم وتثبيت لخط الحاجب'],
+ ['ممثلين','عادل إمام','سمير غانم','اسم معروف والناس بتختلف حواليه','أيقونة كوميديا وإفيهات عايشة مع الأجيال'],
+ ['ممثلين','أحمد حلمي','محمد هنيدي','اسم معروف والناس بتختلف حواليه','نجم شباك يعتمد على خفة الدم والارتجال'],
+ ['ممثلين','كريم عبدالعزيز','أحمد عز','اسم معروف والناس بتختلف حواليه','بطل أعمال جماهيرية بين الأكشن والدراما'],
+ ['ممثلين','محمد هنيدي','أحمد آدم','اسم معروف والناس بتختلف حواليه','صاحب بصمة قديمة في الكوميديا المصرية'],
+ ['ممثلين','منى زكي','هند صبري','اسم معروف والناس بتختلف حواليه','ممثلة معروفة بأدوار مركبة وتقيلة'],
+ ['ممثلين','ياسمين عبدالعزيز','مي عز الدين','اسم معروف والناس بتختلف حواليه','نجمة دراما وسينما لها قاعدة ثابتة'],
+ ['ممثلين','أحمد السقا','أمير كرارة','اسم معروف والناس بتختلف حواليه','وجه مألوف في مطاردات وأفلام حركة'],
+ ['ممثلين','محمد رمضان','عمرو سعد','اسم معروف والناس بتختلف حواليه','حضور صاخب وأعمال شعبية مثيرة للجدل'],
+ ['ممثلين','أحمد مكي','هشام ماجد','اسم معروف والناس بتختلف حواليه','صاحب مدرسة كوميدية مختلفة ومواسم متكررة'],
+ ['ممثلين','دنيا سمير غانم','إيمي سمير غانم','اسم معروف والناس بتختلف حواليه','تجمع بين التمثيل والاستعراض بخفة ظل'],
+ ['كورة','الأهلي','الزمالك','موضوع بيولّع النقاش في ثانية','قطب من أقطاب الكرة المصرية وجماهيريته طاغية'],
+ ['كورة','محمد صلاح','رياض محرز','موضوع بيولّع النقاش في ثانية','جناح عربي لمع في الدوريات الأوروبية'],
+ ['كورة','كريستيانو رونالدو','ميسي','موضوع بيولّع النقاش في ثانية','أسطورة جيل كامل ومنافسة تاريخية'],
+ ['كورة','ليونيل ميسي','نيمار','موضوع بيولّع النقاش في ثانية','مهارة فردية ومراوغات بتكسر التكتلات'],
+ ['كورة','ضربة جزاء','فاول','موضوع بيولّع النقاش في ثانية','كرة ثابتة بتختبر الأعصاب والتركيز'],
+ ['كورة','تسلل','ركنية','موضوع بيولّع النقاش في ثانية','حالة تحكيمية من قلب منطقة الجزاء'],
+ ['كورة','كارت أحمر','كارت أصفر','موضوع بيولّع النقاش في ثانية','قرار تحكيمي يقلب حسابات المباراة'],
+ ['كورة','الشناوي','عواد','موضوع بيولّع النقاش في ثانية','حارس مرمى يشيل ضغط الدقائق الأخيرة'],
+ ['أفلام ومسلسلات','الفيل الأزرق','ولاد رزق','حكاية بتتعلق في الدماغ ومش بتتنسي','عمل سينمائي حديث عامل ضجة كبيرة'],
+ ['أفلام ومسلسلات','الكبير أوي','جعفر العمدة','حكاية بتتعلق في الدماغ ومش بتتنسي','مسلسل موسمي الناس مستنية تفاصيله'],
+ ['أفلام ومسلسلات','عسل أسود','إكس لارج','حكاية بتتعلق في الدماغ ومش بتتنسي','فيلم كوميدي بس فيه رسالة اجتماعية'],
+ ['أفلام ومسلسلات','اللمبي','الناظر','حكاية بتتعلق في الدماغ ومش بتتنسي','شخصية سينمائية إفيهاتها بقت قاموس'],
+ ['أفلام ومسلسلات','صعيدي في الجامعة الأمريكية','همام في أمستردام','حكاية بتتعلق في الدماغ ومش بتتنسي','فيلم كلاسيكي من موجة التسعينات'],
+ ['أفلام ومسلسلات','لا كاسا دي بابيل','بريزون بريك','حكاية بتتعلق في الدماغ ومش بتتنسي','عمل أجنبي قايم على خطط وهروب'],
+ ['أفلام ومسلسلات','سبايدرمان','باتمان','حكاية بتتعلق في الدماغ ومش بتتنسي','بطل مقنع له عالم وقصص مصورة'],
+ ['أفلام ومسلسلات','مدرسة المشاغبين','العيال كبرت','حكاية بتتعلق في الدماغ ومش بتتنسي','مسرحية خالدة بتتعاد من غير ملل'],
+ ['أماكن','مطار','محطة قطار','نقطة بتجمع ناس وبتغير المود','مكان انتظار وسفر مرتبط بمواعيد'],
+ ['أماكن','سينما','مسرح','نقطة بتجمع ناس وبتغير المود','قاعة عرض لمتابعة قصة قدام جمهور'],
+ ['أماكن','مول','سوبر ماركت','نقطة بتجمع ناس وبتغير المود','وجهة تسوق وممرات مليانة اختيارات'],
+ ['أماكن','جيم','ملعب','نقطة بتجمع ناس وبتغير المود','مساحة تمرين ومجهود بدني'],
+ ['أماكن','شاطئ','حمام سباحة','نقطة بتجمع ناس وبتغير المود','خروجة صيفية فيها مية وشمس'],
+ ['أماكن','مستشفى','صيدلية','نقطة بتجمع ناس وبتغير المود','مكان له علاقة بالعلاج والمتابعة الصحية'],
+ ['أماكن','مدرسة','جامعة','نقطة بتجمع ناس وبتغير المود','مؤسسة تعليمية بتجمع دفعات ومحاضرات'],
+ ['أماكن','فندق','منتجع','نقطة بتجمع ناس وبتغير المود','مكان إقامة وراحة خارج البيت'],
+ ['حيوانات','أسد','نمر','وجوده ليه طبع مختلف في المكان','مفترس كبير من فصيلة السنوريات'],
+ ['حيوانات','قطة','كلب','وجوده ليه طبع مختلف في المكان','حيوان أليف يتربى في البيوت'],
+ ['حيوانات','فيل','زرافة','وجوده ليه طبع مختلف في المكان','ضخم الجثة ومن أشهر حيوانات السفاري'],
+ ['حيوانات','دولفين','حوت','وجوده ليه طبع مختلف في المكان','كائن بحري ثديي يعتمد على السباحة'],
+ ['حيوانات','بطريق','نعامة','وجوده ليه طبع مختلف في المكان','طائر له شكل غير مألوف ولا يطير كالباقي'],
+ ['حيوانات','تعبان','تمساح','وجوده ليه طبع مختلف في المكان','زاحف حذر حركته قد تكون خاطفة'],
+ ['مهن','طبيب','ممرض','دور له قواعد وضغط خاص','شغل في المجال الصحي وتعامل مباشر مع المرضى'],
+ ['مهن','مهندس','فني','دور له قواعد وضغط خاص','تخصص عملي يعتمد على القياس والتنفيذ'],
+ ['مهن','مبرمج','مصمم','دور له قواعد وضغط خاص','مهنة رقمية شغلها الأساسي على الشاشة'],
+ ['مهن','طباخ','جرسون','دور له قواعد وضغط خاص','دور أساسي في تشغيل مطعم وقت الذروة'],
+ ['مهن','حلاق','ترزي','دور له قواعد وضغط خاص','حرفة يدوية بتعتمد على المقاس والتفاصيل'],
+ ['مهن','مدرس','مدير','دور له قواعد وضغط خاص','موقع فيه توجيه وإشراف على مجموعة'],
+ ['ألعاب وتكنولوجيا','ببجي','فورتنايت','حاجة بقت جزء من الروتين اليومي','لعبة أونلاين تنافسية وآخر من يبقى يكسب'],
+ ['ألعاب وتكنولوجيا','فيفا','بيس','حاجة بقت جزء من الروتين اليومي','لعبة كورة بتتعمل عليها تشكيلات وماتشات'],
+ ['ألعاب وتكنولوجيا','ماينكرافت','روبلوكس','حاجة بقت جزء من الروتين اليومي','منصة ألعاب فيها بناء وعوالم مفتوحة'],
+ ['ألعاب وتكنولوجيا','بلايستيشن','إكس بوكس','حاجة بقت جزء من الروتين اليومي','جهاز كونسول منزلي للعب بالدراعات'],
+ ['ألعاب وتكنولوجيا','موبايل','تابلت','حاجة بقت جزء من الروتين اليومي','جهاز ذكي بشاشة لمس يسهل التنقل'],
+ ['ألعاب وتكنولوجيا','سماعة بلوتوث','مايك','حاجة بقت جزء من الروتين اليومي','إكسسوار صوتي لاسلكي أو للتسجيل'],
+ ['ألعاب وتكنولوجيا','واتساب','إنستجرام','حاجة بقت جزء من الروتين اليومي','تطبيق تواصل اجتماعي يومي ومليان إشعارات'],
+ ['مشروبات','شاي بلبن','قهوة','حاجة بتتطلب حسب المزاج والوقت','مشروب سخن يصحصح الصبح أو في القعدة'],
+ ['مشروبات','إسبريسو','لاتيه','حاجة بتتطلب حسب المزاج والوقت','تحضير يعتمد على البن والحليب أو الضغط'],
+ ['مشروبات','عصير قصب','سوبيا','حاجة بتتطلب حسب المزاج والوقت','مشروب بارد يروي العطش في الحر'],
+ ['مشروبات','ينسون','نعناع','حاجة بتتطلب حسب المزاج والوقت','مشروب أعشاب مهدئ يتشرب دافي'],
+ ['مشروبات','ماتشا','آيس كوفي','حاجة بتتطلب حسب المزاج والوقت','مشروب عصري بارد له طعم مميز'],
+ ['حلويات','بسبوسة','بقلاوة','تختم القعدة بحلاوة مختلفة','تحلية شرقية فيها سمنة وشربات'],
+ ['حلويات','تشيز كيك','تيراميسو','تختم القعدة بحلاوة مختلفة','حلى غربي طبقات يتقدم بارد'],
+ ['حلويات','أم علي','رز بلبن','تختم القعدة بحلاوة مختلفة','حلى باللبن دافي أو بارد حسب الذوق'],
+ ['حلويات','دوناتس','وافل','تختم القعدة بحلاوة مختلفة','عجينة محلاة تنفع فطار أو سناك'],
+ ['حلويات','آيس كريم','جيلاتي','تختم القعدة بحلاوة مختلفة','تحلية مثلجة بنكهات متعددة'],
+ ['ملابس وموضة','بليزر','جاكيت جلد','قطعة بتحدد الشكل العام للطلة','قطعة خارجية تدي الطلة رسمية أو جرأة'],
+ ['ملابس وموضة','هودي','سويت شيرت','قطعة بتحدد الشكل العام للطلة','قطعة قطنية مريحة للبرد والخروجات الخفيفة'],
+ ['ملابس وموضة','كوتشي','لوفر','قطعة بتحدد الشكل العام للطلة','حذاء عملي يجمع بين الراحة والشكل'],
+ ['ملابس وموضة','نظارة شمس','كاب','قطعة بتحدد الشكل العام للطلة','إكسسوار رأس أو وجه يحمي من الشمس'],
+ ['ملابس وموضة','بولو صوف','قميص','قطعة بتحدد الشكل العام للطلة','قطعة علوية أنيقة تنفع كاجوال وشبه رسمي'],
+ ['عطور وعناية','برفان','سبلاش','أثره بيفضل حتى بعد ما يمشي','منتج معطر يترش للجسم أو الملابس'],
+ ['عطور وعناية','غسول','تونر','أثره بيفضل حتى بعد ما يمشي','خطوة تنظيف وتهيئة للوجه في الروتين'],
+ ['عطور وعناية','واقي شمس','مرطب','أثره بيفضل حتى بعد ما يمشي','كريم يومي يحمي أو يحافظ على رطوبة الجلد'],
+ ['عطور وعناية','شامبو','بلسم','أثره بيفضل حتى بعد ما يمشي','منتج أساسي للعناية بالشعر وقت الشاور'],
+ ['عطور وعناية','مقشر','سيروم','أثره بيفضل حتى بعد ما يمشي','مستحضر مركز لمعالجة أو تجديد البشرة'],
+ ['مواصلات وعربيات','مترو','أتوبيس','وسيلة بتحركك وسط الزحمة','وسيلة نقل جماعية بخطوط ومسارات ثابتة'],
+ ['مواصلات وعربيات','توكتوك','موتوسيكل','وسيلة بتحركك وسط الزحمة','مركبة خفيفة بتعدي من الحواري والزحمة'],
+ ['مواصلات وعربيات','أوبر','تاكسي','وسيلة بتحركك وسط الزحمة','مشوار بعربية بالأجرة من باب لباب'],
+ ['مواصلات وعربيات','عجلة','سكوتر','وسيلة بتحركك وسط الزحمة','تنقل خفيف فردي بتوازن وحركة سريعة'],
+ ['موسيقى وأغاني','راب','تراب','إيقاع بيحرك الجو بسرعة','ستايل موسيقي يعتمد على الفلو والبيت'],
+ ['موسيقى وأغاني','جيتار','بيانو','إيقاع بيحرك الجو بسرعة','آلة وترية أو مفاتيح تبني اللحن'],
+ ['موسيقى وأغاني','مهرجانات','شعبي','إيقاع بيحرك الجو بسرعة','مزيكا صاخبة بإيقاع شارع واضح'],
+ ['موسيقى وأغاني','درامز','كمانجة','إيقاع بيحرك الجو بسرعة','آلة تعطي نبض أو شجن في التوزيع'],
+ ['مواقف يومية','خناقة جروب','إسقاطة','لحظة بتقلب الوشوش فجأة','توتر اجتماعي يحصل في شات أو قعدة'],
+ ['مواقف يومية','تأخير في الميعاد','كنسلة','لحظة بتقلب الوشوش فجأة','لخبطة في اتفاق خروج أو مقابلة'],
+ ['مواقف يومية','مقلب صحاب','سوء فهم','لحظة بتقلب الوشوش فجأة','موقف يختبر ردود أفعال اللي حواليك'],
+ ['مواقف يومية','نسيان الباسورد','فصلان شحن','لحظة بتقلب الوشوش فجأة','عطلة مفاجئة توقفك في نص اليوم'],
+ ['أدوات منزلية','تكييف','مروحة','عنصر أساسي بس محدش بيفتكره إلا وقت اللزوم','جهاز يظبط حرارة وتهوية الغرفة'],
+ ['أدوات منزلية','خلاط','ميكروويف','عنصر أساسي بس محدش بيفتكره إلا وقت اللزوم','جهاز مطبخ يسرّع التحضير أو التسخين'],
+ ['أدوات منزلية','غسالة','نشافة','عنصر أساسي بس محدش بيفتكره إلا وقت اللزوم','جهاز يخص تنظيف وتجفيف الهدوم'],
+ ['أدوات منزلية','راوتر','شاشة','عنصر أساسي بس محدش بيفتكره إلا وقت اللزوم','جهاز أساسي للترفيه أو الاتصال في البيت'],
+ ['رياضات أخرى','ملاكمة','مصارعة','لعبة أعصاب والتزام بدني','قتال فردي يعتمد على القوة والالتحام'],
+ ['رياضات أخرى','تنس','بادل','لعبة أعصاب والتزام بدني','رياضة مضرب وكورة داخل ملعب مقسم'],
+ ['رياضات أخرى','سباحة','غوص','لعبة أعصاب والتزام بدني','نشاط رياضي بالكامل جوه المية'],
+ ['رياضات أخرى','شطرنج','بلياردو','لعبة أعصاب والتزام بدني','لعبة تركيز وزوايا أكثر من الجري'],
+ ['تاريخ وحضارة','أهرامات','أبو الهول','رمز قديم لسه له هيبة','أثر فرعوني ضخم في الجيزة'],
+ ['تاريخ وحضارة','توت عنخ آمون','رمسيس','رمز قديم لسه له هيبة','اسم ملك مصري قديم ارتبط بالآثار'],
+ ['تاريخ وحضارة','معبد الكرنك','وادي الملوك','رمز قديم لسه له هيبة','موقع أثري في الصعيد له تاريخ طويل'],
+ ['تاريخ وحضارة','بردية','قناع ذهبي','رمز قديم لسه له هيبة','قطعة أثرية توثق فن المصريين القدماء']
+];
+
+function show(id){if(id!=='round')stopRoundTimer();if(id!=='suspense')stopSuspenseTimer();if(id!=='imposterGuess')stopGuessTimer();['categories','home','deal','round','vote','suspense','imposterGuess','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+
+function updateSavedPlayersBanner(){
+ const banner=$('savedPlayersBanner');
+ const quick=$('quickStart');
+ if(hasSavedPlayers && players.length===count){
+  const list=players.map(p=>escapeHtml(p.name)).join('، ');
+  banner.innerHTML=`✅ لاعبو الفورة الحالية محفوظين (<strong>${count} لاعبين</strong>): ${list}. اختار التصنيف وابدأ علطول أو عدّل الأسماء لو حابب.`;
+  banner.classList.remove('hidden');
+  quick.classList.remove('hidden');
+  quick.disabled=!selectedCategory;
+ }else{
+  banner.classList.add('hidden');
+  quick.classList.add('hidden');
+ }
+}
+
+function renderCategories(){
+ const grid=$('catgrid');
+ grid.innerHTML='';
+ categoryOptions.forEach(c=>{
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='catcard'+(selectedCategory===c.id?' active':'');
+  btn.dataset.cat=c.id;
+  btn.innerHTML=`<span class="caticon">${c.icon}</span><div class="cattitle">${c.id}</div><div class="catsub">${c.sub}</div>`;
+  btn.onclick=()=>{
+   selectedCategory=c.id;
+   $('toSetup').disabled=false;
+   grid.querySelectorAll('.catcard').forEach(b=>b.classList.toggle('active',b.dataset.cat===selectedCategory));
+   updateCategoryBadge();
+   updateSavedPlayersBanner();
+  };
+  grid.appendChild(btn);
+ });
+ $('toSetup').disabled=!selectedCategory;
+ updateSavedPlayersBanner();
+}
+
+function updateCategoryBadge(){
+ const opt=categoryOptions.find(c=>c.id===selectedCategory);
+ $('selectedCatBadge').textContent=`التصنيف: ${opt?opt.icon+' ':''}${selectedCategory}`;
+}
+
+function renderCount(){ $('count').innerHTML='';for(let i=4;i<=8;i++){let b=document.createElement('button');b.textContent=i;b.className=i===count?'active':'';b.onclick=()=>{count=i;imposterCount=Math.min(imposterCount,count-2);helperCount=Math.min(helperCount,count-imposterCount-1);renderCount();renderRoleCounts();renderNames()};$('count').appendChild(b)}}
+function renderRoleCounts(){
+ const perRoleMax = count===4 ? 1 : count-2;
+ const max = count-2;
+ if(imposterCount>perRoleMax) imposterCount=perRoleMax;
+ if(helperCount>perRoleMax) helperCount=perRoleMax;
+ if(imposterCount+helperCount>count-1) helperCount=Math.max(1,count-imposterCount-1);
+ $('imposterCount').innerHTML='';
+ for(let i=1;i<=max;i++){
+  let b=document.createElement('button');
+  b.textContent=i;
+  b.className=i===imposterCount?'active':'';
+  const tooManyFor4 = (count===4 && i>1);
+  b.disabled = tooManyFor4 || (i+helperCount>count-1);
+  b.onclick=()=>{if(b.disabled)return;imposterCount=i;if(imposterCount+helperCount>count-1)helperCount=Math.max(1,count-imposterCount-1);renderRoleCounts()};
+  $('imposterCount').appendChild(b);
+ }
+ $('helperCount').innerHTML='';
+ for(let i=1;i<=max;i++){
+  let b=document.createElement('button');
+  b.textContent=i;
+  b.className=i===helperCount?'active':'';
+  const tooManyFor4 = (count===4 && i>1);
+  b.disabled = tooManyFor4 || (i+imposterCount>count-1);
+  b.onclick=()=>{if(b.disabled)return;helperCount=i;if(imposterCount+helperCount>count-1)imposterCount=Math.max(1,count-imposterCount-1);renderRoleCounts()};
+  $('helperCount').appendChild(b);
+ }
+ const fourNote = count===4 ? ' (بحد أقصى 1 امبوستر و1 مش سالك في 4 لاعبين)' : '';
+ $('roleHint').textContent=`الجولة الحالية: ${imposterCount} امبوستر + ${helperCount} «مش سالك» + ${count-imposterCount-helperCount} موثوق${fourNote}.`;
+}
+function renderNames(){ $('names').innerHTML='';for(let i=0;i<count;i++){let inp=document.createElement('input');inp.className='field';inp.placeholder='اسم اللاعب '+(i+1);inp.maxLength=16;inp.value=players[i]?.name||'';inp.oninput=()=>{players[i]={...(players[i]||{}),name:inp.value}};$('names').appendChild(inp)}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const STATS_KEY='xmind_player_stats_v1';
+function loadStats(){try{return JSON.parse(localStorage.getItem(STATS_KEY)||'{}')}catch(e){return {}}}
+function saveStats(data){try{localStorage.setItem(STATS_KEY,JSON.stringify(data))}catch(e){}}
+function playerKey(name){return name.trim().toLowerCase()}
+function renderLeaderboard(){
+ let all=loadStats();
+ let entries=Object.values(all).sort((a,b)=>(b.points-a.points)||(b.wins-a.wins)||(a.losses-b.losses));
+ $('leaderboard').innerHTML=entries.length?entries.map((p,i)=>`<div class="rankrow ${i===0?'toprank':''}"><strong>${i+1}. ${escapeHtml(p.name)}</strong><span class="statnum">${p.points} نقطة</span><span>فوز ${p.wins}</span><span>خسارة ${p.losses}</span></div><div class="muted" style="padding:0 10px 5px">تعادلات: ${p.draws}</div>`).join(''):'<p class="muted">لسه مفيش نتائج. العبوا أول جولة عشان يبدأ الترتيب!</p>';
+}
+function scoreRound(outcome){
+ if(roundScored)return;roundScored=true;
+ let all=loadStats();
+ players.forEach(p=>{
+  let key=playerKey(p.name),st=all[key]||{name:p.name,points:0,wins:0,losses:0,draws:0};
+  st.name=p.name;
+  if(outcome==='draw'){st.points+=1;st.draws++}
+  else{
+   let playerWon=(outcome==='trusted'&&p.role==='trusted')||(outcome==='spies'&&(p.role==='imposter'||p.role==='helper'));
+   if(playerWon){st.points+=3;st.wins++}else st.losses++;
+  }
+  if(p.role==='imposter'){st.points+=imposterScoreDelta;}
+  all[key]=st;
+ });
+ saveStats(all);renderLeaderboard();
+}
+
+function startGame(){
+ const inputs=[...$('names').querySelectorAll('input')];
+ const entered=inputs.map((x,i)=>x.value.trim()||'لاعب '+(i+1));
+ if(new Set(entered.map(playerKey)).size!==entered.length){
+   alert('اكتب اسمًا مختلفًا لكل لاعب عشان كل واحد يظهر له دوره ونقاطه بشكل صحيح.');
+   return;
+ }
+ players=entered.map(name=>({name,role:'trusted',word:''}));
+ hasSavedPlayers=true;
+ launchRound();
+}
+
+function launchRound(){
+ const catKey = selectedCategory || 'عشوائي';
+ const pool=(selectedCategory && selectedCategory!=='عشوائي')
+   ? sets.filter(s=>s[0]===selectedCategory)
+   : sets;
+ const activePool=pool.length?pool:sets;
+ if(!Array.isArray(usedWordsByCat[catKey])) usedWordsByCat[catKey]=[];
+ let candidates=activePool.filter(s=>!usedWordsByCat[catKey].includes(s[1]));
+ if(!candidates.length){
+  usedWordsByCat[catKey]=[];
+  candidates=activePool.slice();
+ }
+ const set=candidates[Math.floor(Math.random()*candidates.length)];
+ [category,mainWord,nearWord,clue,helperClue]=set;
+ usedWordsByCat[catKey].push(mainWord);
+
+ const safeImposters=Math.max(1,Math.min(imposterCount,count-2));
+ const safeHelpers=Math.max(1,Math.min(helperCount,count-safeImposters-1));
+ const shuffled=shuffle(Array.from({length:count},(_,i)=>i));
+ const imposterIndexes=shuffled.slice(0,safeImposters);
+ const helperIndexes=shuffled.slice(safeImposters,safeImposters+safeHelpers);
+
+ players.forEach((p,i)=>{
+   p.role=imposterIndexes.includes(i)?'imposter':helperIndexes.includes(i)?'helper':'trusted';
+   p.word=p.role==='trusted'?mainWord:'';
+ });
+ const imposterNames=imposterIndexes.map(i=>players[i].name);
+ const helperNames=helperIndexes.map(i=>players[i].name);
+ players.forEach(p=>{
+   if(p.role==='imposter')p.helperNames=helperNames.slice();
+   if(p.role==='helper')p.imposterNames=imposterNames.slice();
+ });
+
+ dealIndex=0;
+ idx=0;
+ votes=[];
+ roundScored=false;
+ renderDeal();
+ show('deal');
+}
+
+function renderDeal(){
+ const p=players[dealIndex];
+ if(!p){show('round');return;}
+ $('dealstep').textContent=`اللاعب ${dealIndex+1} من ${players.length}`;
+ $('dealbar').style.width=((dealIndex+1)/players.length*100)+'%';
+ $('card').innerHTML=`<div class="symbol">🔒</div><div class="secret">سلّم الموبايل إلى: ${escapeHtml(p.name)}</div><p>تأكد أن لا أحد ينظر للشاشة، ثم اضغط «اكشف دوري».</p>`;
+ $('reveal').textContent=`اكشف دور ${p.name}`;
+ $('reveal').classList.remove('hidden');
+ $('next').classList.add('hidden');
+}
+
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+$('reveal').onclick=()=>{
+ const p=players[dealIndex];
+ if(!p)return;
+ const role=p.role==='trusted'?'موثوق':p.role==='imposter'?'امبوستر':'مش سالك';
+ const symbol=p.role==='imposter'?'🕵️':p.role==='helper'?'🎭':'🟢';
+ let detail='';
+ if(p.role==='imposter'){
+   detail=`<p>أنت امبوستر. لا تعرف الكلمة السرية.</p><div class="notice">فريقك: <strong>${(p.helperNames||[]).map(escapeHtml).join('، ')}</strong></div><p class="muted">حاول فهم الكلمة من التلميحات دون أن تنكشف.</p>`;
+ }else if(p.role==='helper'){
+   detail=`<p>أنت «مش سالك»، وتعمل مع الامبوسترز.</p><div class="notice">الامبوسترز: <strong>${(p.imposterNames||[]).map(escapeHtml).join('، ')}</strong></div><div class="word" style="font-size:23px">الفئة: ${escapeHtml(category)}</div><p>تلميح بعيد عن الكلمة: ${escapeHtml(helperClue || clue)}</p><p class="muted">ساعد فريقك دون أن تكشف هويتك.</p>`;
+ }else{
+   detail=`<div class="word">${escapeHtml(mainWord)}</div><div class="muted">الفئة: ${escapeHtml(category)}</div><p>احمِ الكلمة، وقدم تلميحًا لا يفضحها مباشرة.</p>`;
+ }
+ $('card').innerHTML=`<div class="currentplayer">الدور الخاص باللاعب ${dealIndex+1}: <strong>${escapeHtml(p.name)}</strong></div><div class="symbol">${symbol}</div><div class="role">${role}</div>${detail}`;
+ $('reveal').classList.add('hidden');
+ $('next').textContent=dealIndex===players.length-1?'انتهاء توزيع الأدوار ←':'اخفي الدور وسلّم الموبايل ←';
+ $('next').classList.remove('hidden');
+};
+
+function stopRoundTimer(){
+ if(roundTimerId){clearInterval(roundTimerId);roundTimerId=null;}
+}
+function startRoundTimer(){
+ stopRoundTimer();
+ roundSecondsLeft=15;
+ const updateUI=()=>{
+  $('roundTimer').textContent=roundSecondsLeft;
+  $('roundTimer').classList.toggle('urgent',roundSecondsLeft<=5);
+  $('timerbar').style.width=(roundSecondsLeft/15*100)+'%';
+ };
+ updateUI();
+ roundTimerId=setInterval(()=>{
+  roundSecondsLeft--;
+  updateUI();
+  if(roundSecondsLeft<=0){
+   stopRoundTimer();
+   goToVote();
+  }
+ },1000);
+}
+function goToVote(){
+ stopRoundTimer();
+ voter=0;
+ votes=[];
+ renderVoter();
+ show('vote');
+}
+$('next').onclick=()=>{
+ dealIndex++;
+ if(dealIndex<players.length){
+   renderDeal();
+ }else{
+   $('roundplayers').innerHTML=players.map(p=>`<span class="playerchip">${escapeHtml(p.name)}</span>`).join('');
+   show('round');
+   startRoundTimer();
+ }
+};
+
+$('toVote').onclick=goToVote;
+function getVoteQuota(){
+ const available = Math.max(1, players.length - 1);
+ return Math.max(1, Math.min(imposterCount + helperCount, available));
+}
+function renderVoter(){
+ selectedVotes=[];
+ const quota = getVoteQuota();
+ $('votestep').textContent=`تصويت اللاعب ${voter+1} من ${count}: ${players[voter].name}`;
+ $('votebar').style.width=(voter/count*100)+'%';
+ const quotaText = `المطلوب تختار <strong>${quota}</strong> ${quota===1?'شخص':'أشخاص'} (${imposterCount} امبوستر + ${helperCount} «مش سالك»).`;
+ $('votes').innerHTML=`<div class="votequota">🗳️ ${quotaText} — مرّر الموبايل إلى <strong>${escapeHtml(players[voter].name)}</strong>.</div>`+
+ players.map((p,i)=>i===voter?'':`<label class="voteitem" data-idx="${i}"><input type="checkbox" name="vote" value="${i}"><span>${escapeHtml(p.name)}</span></label>`).filter(Boolean).join('');
+ $('castVote').disabled=true;$('castVote').classList.remove('hidden');$('nextVoter').classList.add('hidden');
+ const boxes=[...document.querySelectorAll('input[name=vote]')];
+ const syncBoxes=()=>{
+  selectedVotes=boxes.filter(b=>b.checked).map(b=>Number(b.value));
+  const atLimit=selectedVotes.length>=quota;
+  boxes.forEach(b=>{
+   const label=b.closest('.voteitem');
+   const lock=!b.checked && atLimit;
+   b.disabled=lock;
+   if(label)label.classList.toggle('disabled',lock);
+  });
+  $('castVote').disabled=selectedVotes.length!==quota;
+ };
+ boxes.forEach(b=>b.onchange=syncBoxes);
+}
+$('castVote').onclick=()=>{
+ const quota = getVoteQuota();
+ if(selectedVotes.length!==quota)return;
+ votes[voter]=selectedVotes.slice();
+ $('votes').innerHTML=`<div class="reveal-card"><div class="symbol">🔒</div><div class="role">تم تسجيل أصواتك (${quota})</div><p>اختيارك سري. سلّم الموبايل للاعب التالي.</p></div>`;
+ $('castVote').classList.add('hidden');
+ if(voter<count-1){$('nextVoter').classList.remove('hidden');$('nextVoter').textContent='اخفِ التصويت وسلّم الموبايل ←'}
+ else{$('nextVoter').classList.remove('hidden');$('nextVoter').textContent='عرض النتيجة النهائية'}
+};
+$('nextVoter').onclick=()=>{
+ if(voter<count-1){voter++;renderVoter()}
+ else startSuspenseReveal()
+};
+
+function stopSuspenseTimer(){
+ if(suspenseTimerId){clearInterval(suspenseTimerId);suspenseTimerId=null;}
+}
+
+function startSuspenseReveal(){
+ stopSuspenseTimer();
+ const imposterIndexes=players.map((p,i)=>p.role==='imposter'?i:-1).filter(i=>i>=0);
+ const helperIndexes=players.map((p,i)=>p.role==='helper'?i:-1).filter(i=>i>=0);
+ const impNames=imposterIndexes.map(i=>players[i].name);
+ const hlpNames=helperIndexes.map(i=>players[i].name);
+ const phrases=[
+  'بنعد الأصوات في السر...',
+  'مين كان بيمثّل صح؟',
+  'القلوب بدأت تدق...',
+  'الكشف النهائي على الأبواب!'
+ ];
+ suspenseSecondsLeft=4;
+ $('suspenseNum').textContent=suspenseSecondsLeft;
+ $('suspenseMsg').textContent=phrases[0];
+ $('suspenseReveal').innerHTML='';
+ show('suspense');
+
+ suspenseTimerId=setInterval(()=>{
+  suspenseSecondsLeft--;
+  const step=4-suspenseSecondsLeft;
+  if(suspenseSecondsLeft>0){
+   $('suspenseNum').textContent=suspenseSecondsLeft;
+   $('suspenseMsg').textContent=phrases[Math.min(step,phrases.length-1)];
+  }else{
+   stopSuspenseTimer();
+   $('suspenseNum').textContent='🕵️';
+   $('suspenseMsg').textContent='الامبوستر هو:';
+   $('suspenseReveal').innerHTML=
+    impNames.map(n=>`<span class="suspense-chip" style="border-color:#ff647c;color:#ffb4c7">🕵️ ${escapeHtml(n)}</span>`).join('')+
+    hlpNames.map(n=>`<span class="suspense-chip" style="border-color:#ffc96b;color:#ffe2a8">🎭 ${escapeHtml(n)}</span>`).join('');
+   window.__suspenseTimeout=setTimeout(()=>{
+    suspenseTimerId=null;
+    openImposterGuess();
+   },1600);
+  }
+ },1000);
+}
+
+function similarityScore(a, b){
+ const sa = String(a||'').trim();
+ const sb = String(b||'').trim();
+ if(!sa || !sb) return 0;
+ let score = 0;
+ const lenDiff = Math.abs(sa.length - sb.length);
+ score += Math.max(0, 12 - lenDiff * 2);
+ const setA = new Set(sa.split(''));
+ const setB = new Set(sb.split(''));
+ let overlap = 0;
+ setA.forEach(ch=>{ if(setB.has(ch)) overlap++; });
+ score += overlap * 3;
+ if(sa[0] === sb[0]) score += 4;
+ if(sa[sa.length-1] === sb[sb.length-1]) score += 2;
+ return score;
+}
+
+function makeLookalikeVariants(word, countNeeded){
+ const base = String(word||'').trim();
+ const variants = [];
+ const suffixes = ['ي','ة','ين','ات','ون','ان','ال','ـ'];
+ const prefixes = ['ال','شبه ','بـ','زي '];
+ const diacritics = ['َ','ِ','ُ','ّ'];
+ for(const d of diacritics){
+  if(variants.length>=countNeeded)break;
+  const v = base.split('').map((ch,idx)=>idx===0?ch+d:ch).join('');
+  if(v!==base && !variants.includes(v)) variants.push(v);
+ }
+ for(const s of suffixes){
+  if(variants.length>=countNeeded)break;
+  const v = base.endsWith(s)?base.slice(0,-s.length):base+s;
+  if(v!==base && !variants.includes(v)) variants.push(v);
+ }
+ for(const p of prefixes){
+  if(variants.length>=countNeeded)break;
+  const v = base.startsWith(p)?base.slice(p.length):p+base;
+  if(v!==base && !variants.includes(v)) variants.push(v);
+ }
+ let i=1;
+ while(variants.length<countNeeded){
+  const v = `${base} (${i++})`;
+  if(!variants.includes(v)) variants.push(v);
+ }
+ return variants.slice(0,countNeeded);
+}
+
+function buildGuessOptions(){
+ const sameCatWords = sets.filter(s=>s[0]===category && s[1]!==mainWord).map(s=>s[1]);
+ const sameClueWords = sets.filter(s=>s[3]===clue && s[1]!==mainWord).map(s=>s[1]);
+ const otherWords = sets.filter(s=>s[1]!==mainWord).map(s=>s[1]);
+
+ const rankedPool = [...new Set([
+  ...(nearWord && nearWord!==mainWord ? [nearWord] : []),
+  ...sameClueWords,
+  ...sameCatWords,
+  ...otherWords
+ ])].sort((a,b)=>{
+  const aSameCat = sets.some(s=>s[0]===category && s[1]===a) ? 15 : 0;
+  const bSameCat = sets.some(s=>s[0]===category && s[1]===b) ? 15 : 0;
+  return (similarityScore(b,mainWord)+bSameCat) - (similarityScore(a,mainWord)+aSameCat);
+ });
+
+ const options = [{label: mainWord, value: mainWord}];
+ for(const w of rankedPool){
+  if(options.length>=15)break;
+  if(!options.some(o=>o.value===w)){
+   options.push({label: w, value: w});
+  }
+ }
+
+ if(options.length<15){
+  const needed = 15 - options.length;
+  const fakes = makeLookalikeVariants(mainWord, needed);
+  for(const f of fakes){
+   options.push({label: f, value: '__FAKE__'+f});
+  }
+ }
+
+ recentOptionSigs = [...new Set([...options.map(o=>o.label), ...recentOptionSigs])].slice(0, 45);
+ return shuffle(options);
+}
+
+function stopGuessTimer(){
+ if(guessTimerId){clearInterval(guessTimerId);guessTimerId=null;}
+}
+
+function lockGuessButtons(){
+ [...$('guessChoices').querySelectorAll('.guessbtn')].forEach(b=>{b.disabled=true;});
+ $('confirmGuess').classList.add('hidden');
+ $('toFinalResult').disabled=false;
+ $('toFinalResult').textContent='عرض النتيجة النهائية والترتيب ←';
+}
+
+function startGuessTimer(){
+ stopGuessTimer();
+ guessSecondsLeft=15;
+ const el=$('guessTimer');
+ el.textContent=guessSecondsLeft+'s';
+ el.classList.toggle('urgent',guessSecondsLeft<=5);
+ guessTimerId=setInterval(()=>{
+  guessSecondsLeft--;
+  el.textContent=Math.max(0,guessSecondsLeft)+'s';
+  el.classList.toggle('urgent',guessSecondsLeft<=5);
+  if(guessSecondsLeft<=0){
+   stopGuessTimer();
+   if(imposterGuessStatus==='pending'){
+    imposterGuessStatus='timeout';
+    imposterScoreDelta=-2;
+    lockGuessButtons();
+    const fb=$('guessFeedback');
+    fb.classList.remove('hidden');
+    fb.className='guessverdict no';
+    fb.innerHTML=`⏰ خلص الوقت ومجاوبتش! الكلمة الصحيحة كانت <strong>${escapeHtml(mainWord)}</strong> — الامبوستر اتمينص -2.`;
+   }
+  }
+ },1000);
+}
+
+function openImposterGuess(){
+ const quota = getVoteQuota();
+ let tally=players.map((p,i)=>votes.reduce((sum,list)=>sum+(Array.isArray(list)&&list.includes(i)?1:0),0));
+ let imposterIndexes=players.map((p,i)=>p.role==='imposter'?i:-1).filter(i=>i>=0);
+ let helperIndexes=players.map((p,i)=>p.role==='helper'?i:-1).filter(i=>i>=0);
+ let ranked=players.map((p,i)=>({i,votes:tally[i]})).sort((a,b)=>b.votes-a.votes);
+ let caughtIndexes=ranked.slice(0,quota).map(x=>x.i);
+ let caughtImposters=caughtIndexes.filter(i=>imposterIndexes.includes(i)).length;
+ let caughtHelpers=caughtIndexes.filter(i=>helperIndexes.includes(i)).length;
+ let caughtNames=caughtIndexes.map(i=>players[i].name).join('، ');
+ let title,text,icon,outcome;
+ if(caughtImposters===imposterIndexes.length && caughtHelpers===helperIndexes.length){
+  title='تم كشف الفريق بالكامل!';text=`أحسنتم! أبرز المشبوهين (${caughtNames}) شملوا كل الامبوسترز و«مش سالك». فريق الموثوقين كسب الجولة.`;icon='🏆';outcome='trusted';
+ }else if(caughtImposters>0){
+  title='تم كشف جزء من الفريق!';text=`أبرز المشبوهين (${caughtNames}) كشفوا ${caughtImposters} امبوستر و${caughtHelpers} «مش سالك». فريق الموثوقين كسب الجولة.`;icon='🎯';outcome='trusted';
+ }else if(caughtHelpers>0){
+  title='تم كشف «مش سالك» فقط!';text=`أبرز المشبوهين (${caughtNames}) فيهم «مش سالك»، لكن الامبوسترز نجوا. فريق الامبوسترز كسب الجولة.`;icon='🎭';outcome='spies';
+ }else{
+  title='الامبوسترز نجوا!';text=`أبرز المشبوهين (${caughtNames}) لم يضمّوا أي امبوستر أو «مش سالك». فريق الامبوسترز كسب الجولة.`;icon='🕵️';outcome='spies';
+ }
+ pendingResultData={tally,title,text,icon,outcome};
+ selectedGuessWord='';
+ imposterGuessStatus='pending';
+ imposterScoreDelta=0;
+ const impNames=imposterIndexes.map(i=>players[i].name).join('، ')||'الامبوستر';
+ $('guessSubtitle').textContent=`دور الامبوستر (${impNames})`;
+ $('guessCatInfo').textContent=`التصنيف: ${category} • اختيارات متقاربة جدًا وشبه الكلمة — اختار الكلمة الصح خلال 15 ثانية.`;
+ $('guessFeedback').classList.add('hidden');
+ $('confirmGuess').disabled=true;
+ $('confirmGuess').classList.remove('hidden');
+ $('toFinalResult').disabled=true;
+ $('toFinalResult').textContent='لازم تجاوب الأول قبل عرض النتيجة';
+ const opts=buildGuessOptions();
+ $('guessChoices').innerHTML=opts.map(o=>`<button type="button" class="guessbtn" data-word="${escapeHtml(o.value)}" data-label="${escapeHtml(o.label)}">${escapeHtml(o.label)}</button>`).join('');
+ [...$('guessChoices').querySelectorAll('.guessbtn')].forEach(btn=>{
+  btn.onclick=()=>{
+   if(imposterGuessStatus!=='pending')return;
+   selectedGuessWord=btn.dataset.word;
+   [...$('guessChoices').querySelectorAll('.guessbtn')].forEach(b=>b.classList.toggle('active',b===btn));
+   $('confirmGuess').disabled=false;
+  };
+ });
+ show('imposterGuess');
+ startGuessTimer();
+}
+
+$('confirmGuess').onclick=()=>{
+ if(!selectedGuessWord || !pendingResultData || imposterGuessStatus!=='pending')return;
+ stopGuessTimer();
+ lockGuessButtons();
+ const activeBtn = $('guessChoices').querySelector('.guessbtn.active');
+ const chosenLabel = activeBtn ? activeBtn.dataset.label : selectedGuessWord;
+ const fb=$('guessFeedback');
+ fb.classList.remove('hidden');
+ if(selectedGuessWord === mainWord){
+  imposterGuessStatus='correct';
+  imposterScoreDelta=2;
+  fb.className='guessverdict ok';
+  fb.innerHTML=`✅ برافو! الكلمة الصحيحة هي <strong>${escapeHtml(mainWord)}</strong> — الامبوستر خد بونص (+2 نقطة).`;
+ }else{
+  imposterGuessStatus='wrong';
+  imposterScoreDelta=-2;
+  fb.className='guessverdict no';
+  fb.innerHTML=`❌ غلط! اخترت <strong>${escapeHtml(chosenLabel)}</strong> والكلمة الصحيحة كانت <strong>${escapeHtml(mainWord)}</strong> — الامبوستر اتمينص -2.`;
+ }
+};
+
+$('toFinalResult').onclick=()=>{
+ if(imposterGuessStatus==='pending')return;
+ stopGuessTimer();
+ finishVoting();
+};
+
+function finishVoting(){
+ const data = pendingResultData;
+ if(!data)return;
+ const {tally,title,text,icon,outcome}=data;
+ scoreRound(outcome);
+ const activeBtn = $('guessChoices').querySelector('.guessbtn.active');
+ const chosenLabel = activeBtn ? activeBtn.dataset.label : selectedGuessWord;
+ let guessNote='';
+ if(imposterGuessStatus==='correct') guessNote=` • تخمين الامبوستر: صح (${mainWord}, +2 نقطة)`;
+ else if(imposterGuessStatus==='wrong') guessNote=` • تخمين الامبوستر: غلط (اختار ${chosenLabel}) • الامبوستر اتمينص -2`;
+ else if(imposterGuessStatus==='timeout') guessNote=` • تخمين الامبوستر: انتهى الوقت • الامبوستر اتمينص -2`;
+ $('resulttitle').textContent=title;
+ $('resulttext').textContent=text+guessNote;
+ $('resulticon').textContent=icon;
+ $('revealall').innerHTML=players.map((p,i)=>`<div class="voteitem"><span>${escapeHtml(p.name)} — ${tally[i]} صوت</span><strong style="margin-right:auto;color:${p.role==='imposter'?'#ff8293':p.role==='helper'?'#ffc96b':'#54dbc4'}">${p.role==='imposter'?'امبوستر':p.role==='helper'?'مش سالك':'موثوق'}</strong></div>`).join('');
+ $('wordreveal').textContent=`الفئة: ${category} • كلمة الموثوقين: ${mainWord} • «مش سالك» حصل على تلميح بعيد ومشابه للتلميح النهائي.`;
+ renderLeaderboard();show('result')
+}
+
+$('toSetup').onclick=()=>{updateCategoryBadge();renderCount();renderRoleCounts();renderNames();show('home')};
+$('quickStart').onclick=()=>{if(hasSavedPlayers && players.length===count){launchRound()}else{updateCategoryBadge();show('home')}};
+$('changeCat').onclick=()=>{renderCategories();show('categories')};
+$('newGame').onclick=()=>{launchRound()};
+$('newSession').onclick=()=>{localStorage.removeItem(STATS_KEY);usedWordsByCat={};recentOptionSigs=[];renderLeaderboard();renderCategories();show('categories')};
+$('homebtn').onclick=()=>{updateCategoryBadge();renderCount();renderRoleCounts();renderNames();show('home')};
+$('resetStats').onclick=()=>{if(confirm('متأكد إنك عايز تصفّر نقاط وفوز وخسارة كل اللاعبين؟')){localStorage.removeItem(STATS_KEY);renderLeaderboard()}};
+$('start').onclick=startGame;
+
+renderCategories();
+updateCategoryBadge();
+renderCount();
+renderRoleCounts();
+renderNames();
+renderLeaderboard();
+show('categories');
+</script></body></html>
